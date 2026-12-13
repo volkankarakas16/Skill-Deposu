@@ -183,25 +183,9 @@ powershell -ExecutionPolicy Bypass -File install-agent-skills.ps1
 
 `install-agent-skills.ps1`, `agent-skills-lock.json`'daki **tüm** skilleri (find-skills dahil) `npx skills add ... -g -y` ile kurar. Ne yapacağını görmek için `-DryRun` ekle. Bu script find-skills'i de kapsadığından, hedef makinede `install-find-skills.ps1`'e ayrıca gerek kalmaz — o yalnızca lockfile olmadan hızlı bir "sadece bulucu" kurulumu içindir.
 
-## Headroom (token tasarrufu proxy) kurulumu
+## Headroom (bırakıldı)
 
-Headroom, Claude Code isteklerini yerel bir proxy üzerinden geçirip context'i sıkıştırarak token tüketimini azaltan bir araç.
-
-**ÖNEMLİ:** `headroom@headroom-marketplace` plugin'ini `claude-skills.txt`'ye EKLEME. O plugin'in kendi `PreToolUse` hook'u, aşağıdaki script'in `settings.json`'a yazdığı hook ile aynı işi tekrarlayıp her Bash/PowerShell komutunda görünür bir cmd penceresi açılmasına sebep oluyor (bunu bir kurulumda yaşadık). Headroom'u sadece şu script ile kur:
-
-```
-powershell -ExecutionPolicy Bypass -File install-headroom.ps1
-```
-
-Bu script sırasıyla: `uv` kurar (yoksa), `headroom` CLI'ını izole bir ortamda kurar, kalıcı (durable) Claude Code entegrasyonunu kaydeder ve `~/.claude/settings.json` içine `ANTHROPIC_BASE_URL=http://127.0.0.1:8787` satırını ekler.
-
-**Kuruma başlamadan önce:** Bazı antivirüs yazılımları (Windows Defender dahil), headroom'un bağımlılığı olan `ast-grep-cli` paketinin `sg.exe` dosyasını yanlış pozitif olarak engelleyebiliyor. Kurulum bu hatayı verirse, **Yönetici olarak açılmış bir PowerShell**'de şunu çalıştırıp scripti tekrar başlat:
-
-```
-Add-MpPreference -ExclusionPath "$env:APPDATA\uv\tools\headroom-ai"
-```
-
-Kurulum bitince Claude Code'u yeniden başlat ve `headroom doctor` ile doğrula — `claude: routed`, `proxy: pass`, `0 failure(s)` görmen gerekiyor. Ayar kullanıcı genelinde (`~/.claude/settings.json`) olduğu için hangi repo'yu açarsan aç otomatik devrede olur, ekstra bir işlem gerekmez.
+Headroom token tasarrufu proxy'si 2026-12-13'te bırakıldı ve `install-headroom.ps1` repodan silindi. Ölçümde beklenen tasarruf görülmedi. Headroom'u veya `headroom@headroom-marketplace` plugin'ini listelere geri eklemeyin.
 
 ## Bulut oturumları (claude.ai/code) — Linux kurulumu
 

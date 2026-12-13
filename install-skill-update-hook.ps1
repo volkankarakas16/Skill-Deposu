@@ -1,6 +1,6 @@
 # check-skill-updates.ps1'i her Claude Code oturumu basinda (SessionStart)
 # otomatik calistiran hook'u ~/.claude/settings.json'a idempotent olarak
-# ekler. Mevcut headroom SessionStart hook'unu BOZMAZ - ayni event altina
+# ekler. Mevcut SessionStart hook'larini BOZMAZ - ayni event altina
 # ikinci bir hook girdisi olarak eklenir.
 #
 # Kullanim: git pull sonrasi (ozellikle yeni bir bilgisayarda)

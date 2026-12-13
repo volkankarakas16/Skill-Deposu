@@ -3,11 +3,7 @@
 # Yeni skill eklemek icin: bu dosyaya yeni bir satir ekle, commit + push yap.
 # Kurmak icin: install-claude-skills.ps1 dosyasini calistir (git pull sonrasi).
 #
-# NOT: headroom BURAYA EKLENMEMELI. headroom@headroom-marketplace plugin'i,
-# install-headroom.ps1'in settings.json'a yazdigi hook ile ayni isi
-# tekrarlayip her Bash/PowerShell komutunda gorunur bir cmd penceresi
-# acilmasina sebep oluyordu. headroom kurulumu icin install-headroom.ps1
-# kullan (bkz README.md).
+# NOT: headroom 2026-12-13'te birakildi, buraya eklemeyin (bkz README.md).
 
 engineering-skills@claude-code-skills
 engineering-advanced-skills@claude-code-skills

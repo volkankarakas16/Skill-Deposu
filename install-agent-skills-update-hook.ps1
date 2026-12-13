@@ -1,7 +1,7 @@
 # check-agent-skills-updates.ps1'i her Claude Code oturumu basinda (SessionStart)
 # otomatik calistiran hook'u ~/.claude/settings.json'a idempotent olarak ekler.
 # Boylece find-skills/npx skills ile kurulan skiller de oturum acilisinda arka
-# planda guncellenir. Mevcut SessionStart hook'larini (headroom, skill guncelleme)
+# planda guncellenir. Mevcut SessionStart hook'larini (skill guncelleme vb.)
 # BOZMAZ - ayni event altina ek bir hook girdisi olarak eklenir.
 #
 # Kullanim: git pull sonrasi (ozellikle yeni bir bilgisayarda)
